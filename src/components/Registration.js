@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useEffect } from 'react'
 
 function Registration() {
+  //using useEffect hooks
   useEffect(() => {
     document.title = "signup page";
   }, []);
