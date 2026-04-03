@@ -1,6 +1,9 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 function Home() {
+    useEffect(() => {
+        document.title = "home page"
+    }, []);
     return (
         <div className="my-5">
             <h1>Introduction of React js</h1>

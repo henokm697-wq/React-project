@@ -15,6 +15,9 @@ function Layouts() {
                     <li>
                         <Link to="/about" className='hover:bg-black text-white px-3 py-1'>about</Link>
                     </li>
+                    <li>
+                        <Link to="/users" className='hover:bg-black text-white px-3 py-1'>users</Link>
+                    </li>
                 </ul>
             </nav>
             <div className=" flex-grow p-5">

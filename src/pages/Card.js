@@ -1,6 +1,10 @@
 import React from 'react'
+import { useEffect } from 'react';
 import Myimage from "../assets/Henok.jpg";
 function Card() {
+    useEffect(() => {
+        document.title = "profile page";
+    }, []);
     return (
         <div className='max-w-sm bg-white  shadow-lg rounded-xl overflow-hidden m-5'>
             <img src={Myimage} alt="profile pictures" className="w-52 h-52 object-cover rounded-full mx-auto" />
