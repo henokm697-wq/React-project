@@ -1,37 +1,74 @@
-import React,{useState} from 'react';
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form'
+
+import { Link, useNavigate } from 'react-router-dom';
 
 
 function Login() {
-    const[email,setEmail]=useState("");
-    const[password,setPassword]=useState("");
-    const handleLogin=(e)=>{
-        e.preventDefault();
-       
+  useEffect(() => {
+    console.log("run many times");
+    document.title = "login";
+  }, [])
+  const navigate = useNavigate();
+  const { register, handleSubmit, formState: { errors }, reset } = useForm();
+  const [users, setUser] = useState([]);
 
-        alert("login success");
+  const onSubmit = async (data) => {
+    // console.log(data);
+    // setUser((olddata) => [...olddata, data]);
+    // reset();
+    const response = await axios.post("http://localhost:5000/", data);
+
+
+    if (response.data.message) {
+
+      //Go to home page
+      navigate('/home', { state: response.data.user });
+    } else {
+      alert(response.data.eror);
+
 
     }
 
-  return (
-    <div className="container">
-        <form className="form-box" onSubmit={handleLogin}>
-      <h2>login form</h2>
 
-       
-      <br/>
-      <div className="form-group">
-        <label>email:</label><br/>
-        <input type="email" value={email} onChange={(e)=>setEmail(e.target.value)} />
-      </div>
-      <br/>
-      <div className="form-group">
-        <label>password:</label><br/>
-        <input type="password" value={password} onChange={(e)=>setPassword(e.target.value)} />
-      </div>
-      <br/>
-      <button  className="btn" type="submit">login</button>
+
+  }
+
+  return (
+    <div className=' min-h-screen flex items-center justify-center'>
+      <form onSubmit={handleSubmit(onSubmit)} className='bg-white p-6 rounded-lg shadow-md w-full max-w-lg'>
+
+        <label className='block text-gray-700 font-bold mb-1'>email</label>
+        <input {...register('email', {
+          required: 'email is required ',
+          pattern: {
+            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+            message: "Invalid Email format"
+          }
+        })}
+          placeholder='enter email'
+          className='border-2 w-full p-2 mb-3 rounded focus:outline-none focus:ring-8 focus:ring-blue-400'
+        />
+        {errors.email && <p className='text-red-700'>{errors.email.message}</p>}
+        <label className='block text-gray-700 font-bold mb-1'>password</label>
+        <input type='password' {...register('password', {
+          required: 'password is required ',
+
+        })}
+
+          className='border-2 w-full p-2 mb-3 rounded focus:outline-none focus:ring-8 focus:ring-blue-400'
+        />
+        {errors.password && <p className='text-red-700'>{errors.password.message}</p>}
+
+        <div className='m-2'>
+          <button type='submit' className='bg-blue-700 w-full hover:bg-blue-500 text-white px-2 py-2'>login</button>
+
+        </div>
+        <p> No Account?<Link to='/signup'>signup</Link></p>
       </form>
-    </div>
+
+    </div >
   )
 }
 
